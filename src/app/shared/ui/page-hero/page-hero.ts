@@ -1,4 +1,4 @@
-import { isPlatformBrowser, NgTemplateOutlet } from '@angular/common';
+import { isPlatformBrowser, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ChangeDetectorRef,
@@ -34,7 +34,7 @@ import {
 @Component({
   selector: 'app-page-hero',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, Button, Icon, RevealDirective],
+  imports: [RouterLink, NgClass, NgTemplateOutlet, Button, Icon, RevealDirective],
   templateUrl: './page-hero.html',
 })
 export class PageHero {
@@ -50,7 +50,6 @@ export class PageHero {
   protected readonly aberto = signal<ItemFaixa | null>(null);
   protected readonly temCardAnterior = signal(false);
   protected readonly temProximoCard = signal(false);
-
   @ViewChild('faixaCards') private readonly faixaCards?: ElementRef<HTMLUListElement>;
 
   protected readonly tituloLinhas = computed(() =>
@@ -72,7 +71,7 @@ export class PageHero {
   protected readonly rotuloFaixa = computed(() => (this.eHome() ? 'Ensino' : 'Notícias'));
 
   protected readonly colunas = computed(() =>
-    this.eHome() ? 'lg:grid-cols-[repeat(6,minmax(20rem,1fr))]' : 'lg:grid-cols-5',
+    this.eHome() ? 'lg:flex' : 'lg:grid lg:grid-cols-5',
   );
   protected readonly esqueletos = computed(() =>
     this.eHome() ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5],
@@ -145,10 +144,10 @@ export class PageHero {
     const faixa = this.faixaCards?.nativeElement;
     if (!faixa) return;
 
-    const larguraCard =
-      faixa.querySelector('li')?.getBoundingClientRect().width ?? faixa.clientWidth;
+    const larguraCard = faixa.querySelector('li')?.getBoundingClientRect().width ?? faixa.clientWidth;
+    const gap = Number.parseFloat(getComputedStyle(faixa).columnGap) || 16;
     faixa.scrollBy({
-      left: direccao * (larguraCard + 16),
+      left: direccao * (larguraCard + gap),
       behavior: this.reveal.reducedMotion ? 'auto' : 'smooth',
     });
   }

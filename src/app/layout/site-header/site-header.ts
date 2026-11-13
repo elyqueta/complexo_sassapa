@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { NAV_ITEMS } from '../../core/config/site.config';
 import { UiStateService } from '../../core/services/ui-state.service';
@@ -24,7 +24,7 @@ export class SiteHeader {
   protected readonly pesquisaAberta = this.ui.pesquisaAberta;
   protected readonly isSolid = this.headerScroll.isSolid;
   protected readonly isHidden = this.headerScroll.isHidden;
-  protected readonly logoTone = computed(() => (this.isSolid() ? 'color' : 'white'));
+  protected readonly logoTone = 'mono';
 
   protected alternarMenu(): void {
     this.ui.alternarMenu();

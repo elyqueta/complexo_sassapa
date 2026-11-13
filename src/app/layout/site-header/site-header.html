@@ -23,11 +23,9 @@
       class="flex min-w-0 items-center gap-2.5 justify-self-start no-underline"
       aria-label="Complexo Escolar Privado Sassapa — início"
     >
-      <app-logo variant="mark" [tone]="logoTone()" class="h-10 w-9 shrink-0" />
+      <app-logo variant="mark" [tone]="logoTone" class="h-10 w-9 shrink-0" />
       <span
-        class="flex min-w-0 flex-col font-display text-nav font-bold uppercase leading-tight tracking-wider transition-colors duration-300 ease-out motion-reduce:transition-none"
-        [class.text-white]="!isSolid()"
-        [class.text-ink]="isSolid()"
+        class="flex min-w-0 flex-col font-display text-nav font-bold uppercase leading-tight tracking-wider text-ink transition-colors duration-300 ease-out motion-reduce:transition-none"
       >
         <span class="whitespace-nowrap">Complexo Escolar</span>
         <span class="whitespace-nowrap">Privado Sassapa</span>
@@ -35,7 +33,7 @@
     </a>
 
     <nav
-      class="hidden min-w-0 items-center justify-around lg:absolute lg:inset-y-0 lg:left-[32.5%] lg:right-[15.2%] lg:flex"
+      class="hidden min-w-0 items-center justify-around border border-line/80 bg-surface/90 px-3 shadow-card backdrop-blur-sm lg:absolute lg:top-1/2 lg:left-[36.5%] lg:right-[24%] lg:h-11 lg:-translate-y-1/2 lg:flex lg:rounded-full"
       aria-label="Navegação principal"
     >
       @for (item of navItems; track item.rota) {
@@ -44,9 +42,8 @@
           routerLinkActive=""
           #rla="routerLinkActive"
           [attr.aria-current]="rla.isActive ? 'page' : null"
-          [class.text-accent]="isSolid() && rla.isActive"
-          [class.text-white]="!isSolid()"
-          [class.text-ink-2]="isSolid() && !rla.isActive"
+          [class.text-accent]="rla.isActive"
+          [class.text-ink-2]="!rla.isActive"
           class="group relative whitespace-nowrap font-display text-nav font-bold uppercase tracking-[0.06em] no-underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-fast ease-out motion-reduce:transition-none"
         >
           {{ item.label }}
@@ -62,9 +59,7 @@
       <button
         id="header-search"
         type="button"
-        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-fast ease-out hover:bg-surface-soft/30 motion-reduce:transition-none"
-        [class.text-ink]="isSolid()"
-        [class.text-white]="!isSolid()"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-ink shadow-card outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-fast ease-out hover:bg-surface motion-reduce:transition-none"
         [attr.aria-expanded]="pesquisaAberta()"
         aria-controls="search-panel"
         aria-label="Pesquisar no site"
@@ -74,17 +69,14 @@
           src="/assets/brand/search-svgrepo-com.svg"
           alt=""
           aria-hidden="true"
-          class="h-5 w-5 transition-[filter] duration-fast ease-out motion-reduce:transition-none"
-          [class.invert]="!isSolid()"
+          class="h-5 w-5"
         />
       </button>
 
       <button
         id="header-menu-toggle"
         type="button"
-        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-fast ease-out hover:bg-surface-soft/30 motion-reduce:transition-none"
-        [class.text-ink]="isSolid()"
-        [class.text-white]="!isSolid()"
+        class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/60 bg-ink text-white shadow-card outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent transition-colors duration-fast ease-out hover:bg-ink-2 motion-reduce:transition-none"
         [attr.aria-expanded]="menuAberto()"
         aria-controls="menu-mobile"
         aria-label="Abrir menu"
@@ -98,8 +90,7 @@
           "
           alt=""
           aria-hidden="true"
-          class="h-5 w-5 transition-[filter] duration-fast ease-out motion-reduce:transition-none"
-          [class.invert]="!isSolid()"
+          class="h-5 w-5 invert"
         />
       </button>
     </div>

@@ -1,5 +1,6 @@
 export type IconName =
   | 'arrow-right'
+  | 'chevron-right'
   | 'arrow-up'
   | 'menu'
   | 'close'
@@ -23,6 +24,7 @@ export type IconName =
 export const ICON_PATHS: Record<IconName, string> = {
   'arrow-right':
     'M4 11h12.17l-5.58-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4v-2z',
+  'chevron-right': 'M9.29 6.71 14.59 12l-5.3 5.29L8 16l4-4-4-4 1.29-1.29z',
   'arrow-up': 'M12 4l8 8-1.41 1.41L13 7.83V20h-2V7.83l-5.59 5.58L4 12l8-8z',
   menu: 'M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z',
   close:

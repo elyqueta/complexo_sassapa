@@ -26,6 +26,11 @@
   --color-accent-soft: #8cc1e6;
   --color-accent-ink: #ffffff;
 
+  /* Paleta editorial do hero, isolada do restante do site. */
+  --color-hero-surface: #f8f5ee;
+  --color-hero-ink: #291d17;
+  --color-hero-accent: #e8b317;
+
   /* Tipografia */
   --font-display: 'Source Serif 4', 'Playfair Display', Georgia, serif;
   --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
