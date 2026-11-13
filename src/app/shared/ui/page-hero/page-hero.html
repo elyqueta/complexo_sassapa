@@ -38,7 +38,7 @@
       @if (eHome()) {
         <p
           appReveal="fade"
-          class="mb-5 font-display text-label font-bold uppercase tracking-[0.06em]"
+          class="mb-7 font-display text-label font-bold uppercase tracking-[0.06em] sm:mb-8"
           [class.text-hero-ink]="eHome()"
           [class.text-accent-soft]="!eHome()"
         >
@@ -68,13 +68,13 @@
           <p
             appReveal="up"
             [revealDelay]="140"
-            class="mt-5 max-w-md text-[15px] leading-relaxed sm:text-base"
+            class="mt-7 max-w-md text-[15px] leading-relaxed sm:mt-8 sm:text-base"
             [class.text-hero-ink/85]="eHome()"
             [class.text-white/90]="!eHome()"
           >
             {{ subtituloTexto() }}
           </p>
-          <div appReveal="up" [revealDelay]="210" class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div appReveal="up" [revealDelay]="210" class="mt-9 flex flex-col gap-3 sm:mt-10 sm:flex-row">
             <app-button
               [variant]="eHome() ? 'hero-primary' : 'primary'"
               routerLink="/inscricoes"
@@ -123,7 +123,7 @@
         class="relative mt-4 flex gap-6 lg:overflow-visible"
         [class]="
           eHome()
-            ? 'lg:-mt-12 lg:translate-y-12 lg:mb-[-2.5rem] lg:border-t-4 lg:border-hero-accent lg:bg-white lg:py-6 lg:shadow-float lg:gap-5 lg:px-8 lg:py-8'
+            ? 'translate-y-24 lg:-mt-12 lg:mb-[-2.5rem] lg:translate-y-24 lg:border-t-4 lg:border-hero-accent lg:bg-white lg:py-6 lg:shadow-float lg:gap-5 lg:px-8 lg:py-8'
             : ''
         "
       >
