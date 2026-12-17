@@ -1,0 +1,247 @@
+@if (cartoes().length) {
+  <section id="ciclos" class="relative isolate overflow-hidden bg-surface py-20 sm:py-24 lg:py-32">
+    <svg
+      class="pointer-events-none absolute -right-20 top-0 hidden h-[34rem] w-[34rem] text-hero-accent/20 lg:block"
+      viewBox="0 0 160 160"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern id="ciclos-padrao-fundo" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path
+            d="M28 1 55 28 28 55 1 28z M28 9 47 28 28 47 9 28z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+          <circle cx="28" cy="28" r="2" fill="currentColor" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#ciclos-padrao-fundo)" />
+    </svg>
+
+    <app-container>
+      <div class="relative flex gap-6 lg:gap-10">
+        <div class="hidden shrink-0 pt-3 md:block">
+          <app-vertical-label label="Ciclos de ensino" />
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <div class="max-w-3xl">
+            <span
+              class="block h-[3px] w-12 origin-left bg-hero-accent"
+              appReveal="fade"
+              aria-hidden="true"
+            ></span>
+            <p
+              appReveal="up"
+              [revealDelay]="40"
+              class="mt-5 font-display text-label font-bold uppercase tracking-[0.06em] text-hero-ink/70"
+            >
+              Ciclos de ensino
+            </p>
+            <h2 appReveal="up" class="mt-3 font-display text-h1 font-bold text-hero-ink">
+              Do primeiro passo<br class="hidden sm:block" />
+              ao Ensino Médio.
+            </h2>
+            <p
+              appReveal="up"
+              [revealDelay]="80"
+              class="mt-5 max-w-prose leading-relaxed text-hero-ink/75"
+            >
+              Quatro etapas pensadas para acompanhar o aluno desde o pré-escolar até à 13.ª
+              classe, cada uma a preparar a seguinte.
+            </p>
+          </div>
+
+          <ul
+            class="mt-10 grid items-end gap-5 sm:grid-cols-2 lg:mt-14 xl:grid-cols-4 xl:gap-5"
+            appRevealGroup
+            aria-label="Ciclos de ensino disponíveis"
+          >
+            @for (cartao of cartoes(); track cartao.ciclo.slug; let i = $index) {
+              <li>
+                <a
+                  routerLink="/educacao"
+                  appReveal="up"
+                  [ngClass]="alturasCartoes[i] ?? 'xl:min-h-[25rem]'"
+                  class="group relative isolate flex h-full min-h-[25rem] flex-col justify-end overflow-hidden border border-hero-ink/10 bg-hero-surface p-5 text-hero-ink no-underline outline-offset-4 transition-transform duration-base ease-out hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-hero-accent motion-reduce:transition-none sm:min-h-[28rem] sm:p-6"
+                  [attr.aria-label]="'Abrir o ciclo ' + cartao.titulo"
+                >
+                  @if (i === 3) {
+                    <span
+                      class="absolute inset-0 z-0 bg-hero-accent"
+                      aria-hidden="true"
+                    ></span>
+                    <svg
+                      class="pointer-events-none absolute inset-0 z-10 h-full w-full text-hero-ink/15"
+                      viewBox="0 0 160 160"
+                      preserveAspectRatio="xMidYMid slice"
+                      aria-hidden="true"
+                    >
+                      <defs>
+                        <pattern
+                          id="ciclo-padrao-dourado"
+                          width="56"
+                          height="56"
+                          patternUnits="userSpaceOnUse"
+                        >
+                          <path
+                            d="M28 1 55 28 28 55 1 28z M28 9 47 28 28 47 9 28z"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1"
+                          />
+                          <circle cx="28" cy="28" r="2" fill="currentColor" />
+                        </pattern>
+                      </defs>
+                      <rect width="100%" height="100%" fill="url(#ciclo-padrao-dourado)" />
+                    </svg>
+                  } @else {
+                    <app-media-image
+                      [src]="cartao.ciclo.imagem"
+                      [alt]="cartao.ciclo.imagemAlt"
+                      aspect="auto"
+                      sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 25vw"
+                      class="absolute inset-0 z-0 h-full w-full opacity-75 [&>div]:h-full [&>div>img]:absolute [&>div>img]:inset-0"
+                    />
+                    <span
+                      class="absolute inset-0 z-10 bg-linear-to-t from-hero-surface via-hero-surface/75 to-hero-surface/5"
+                      aria-hidden="true"
+                    ></span>
+                  }
+
+                  <span
+                    class="absolute right-5 top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-hero-ink shadow-card"
+                    aria-hidden="true"
+                  >
+                    <app-icon
+                      [name]="cartao.icone"
+                      class="text-hero-ink [&>svg]:h-5 [&>svg]:w-5"
+                    />
+                  </span>
+
+                  <div class="relative z-20">
+                    <h3
+                      class="font-display text-h2 font-bold leading-tight text-hero-ink transition-colors duration-fast ease-out group-hover:text-hero-accent motion-reduce:transition-none"
+                    >
+                      {{ cartao.titulo }}
+                    </h3>
+                    <p class="mt-2 text-sm font-semibold text-hero-ink/80">{{ cartao.classes }}</p>
+                    <ul class="mt-4 border-t border-hero-ink/20 text-sm leading-relaxed">
+                      @for (curso of cartao.ciclo.cursos.slice(0, 3); track curso) {
+                        <li class="border-b border-hero-ink/15 py-2">{{ curso }}</li>
+                      }
+                    </ul>
+                  </div>
+                </a>
+              </li>
+            }
+          </ul>
+
+          <div class="mt-5 grid gap-5 md:grid-cols-2 xl:mt-6">
+            @if (formacoes().length) {
+              <a
+                routerLink="/educacao"
+                appReveal="up"
+                class="group relative isolate flex min-h-64 flex-col justify-center overflow-hidden bg-hero-ink p-6 text-white no-underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-hero-accent sm:p-8"
+                aria-label="Abrir informações sobre formações profissionais"
+              >
+                <app-media-image
+                  [src]="imagemFormacoes()"
+                  alt=""
+                  aspect="auto"
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  class="absolute inset-0 z-0 h-full w-full opacity-30 transition-opacity duration-base group-hover:opacity-40 [&>div]:h-full [&>div>img]:absolute [&>div>img]:inset-0 motion-reduce:transition-none"
+                />
+                <span
+                  class="absolute inset-0 z-10 bg-linear-to-br from-hero-ink/90 via-hero-ink/80 to-hero-ink/70"
+                  aria-hidden="true"
+                ></span>
+                <svg
+                  class="pointer-events-none absolute inset-0 z-10 h-full w-full text-white/15"
+                  viewBox="0 0 160 160"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <pattern
+                      id="formacoes-padrao"
+                      width="56"
+                      height="56"
+                      patternUnits="userSpaceOnUse"
+                    >
+                      <path
+                        d="M28 1 55 28 28 55 1 28z M28 9 47 28 28 47 9 28z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1"
+                      />
+                      <circle cx="28" cy="28" r="2" fill="currentColor" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#formacoes-padrao)" />
+                </svg>
+                <div class="relative z-20">
+                  <div class="flex items-center gap-4">
+                    <app-icon
+                      name="briefcase"
+                      class="text-hero-accent [&>svg]:h-7 [&>svg]:w-7"
+                      aria-hidden="true"
+                    />
+                    <h3 class="font-display text-h2 font-bold text-white">
+                      Formações profissionais
+                    </h3>
+                  </div>
+                  <p class="mt-5 max-w-prose leading-relaxed text-white/90">
+                    Cursos e workshops de curta duração.
+                  </p>
+                  <ul class="mt-5 flex flex-wrap gap-2">
+                    @for (formacao of formacoes(); track formacao) {
+                      <li class="border border-white/40 px-3 py-2 text-sm">{{ formacao }}</li>
+                    }
+                  </ul>
+                </div>
+              </a>
+            }
+
+            @if (temPlanoFerias()) {
+              <a
+                routerLink="/educacao"
+                appReveal="up"
+                [revealDelay]="80"
+                class="group relative isolate flex min-h-64 flex-col justify-center overflow-hidden bg-hero-surface p-6 text-hero-ink no-underline outline-offset-4 focus-visible:outline-2 focus-visible:outline-hero-accent sm:p-8"
+                aria-label="Abrir informações sobre o plano de férias"
+              >
+                <app-media-image
+                  [src]="imagemPlanoFerias()"
+                  alt=""
+                  aspect="auto"
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  class="absolute inset-0 z-0 h-full w-full opacity-20 [&>div]:h-full [&>div>img]:absolute [&>div>img]:inset-0"
+                />
+                <span
+                  class="absolute inset-0 z-10 bg-linear-to-br from-hero-surface/90 via-hero-surface/80 to-hero-surface/90"
+                  aria-hidden="true"
+                ></span>
+                <div class="relative z-20">
+                  <div class="flex items-center gap-4">
+                    <app-icon
+                      name="sun"
+                      class="text-hero-ink [&>svg]:h-7 [&>svg]:w-7"
+                      aria-hidden="true"
+                    />
+                    <h3 class="font-display text-h2 font-bold text-hero-ink">Plano de férias</h3>
+                  </div>
+                  <p class="mt-5 max-w-prose leading-relaxed text-hero-ink">
+                    Reforço e actividades durante as férias.
+                  </p>
+                  <p class="mt-5 text-sm text-hero-ink/75">Para todos os ciclos de ensino.</p>
+                </div>
+              </a>
+            }
+          </div>
+        </div>
+      </div>
+    </app-container>
+  </section>
+}

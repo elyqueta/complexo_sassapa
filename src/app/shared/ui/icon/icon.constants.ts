@@ -19,7 +19,13 @@ export type IconName =
   | 'instagram'
   | 'whatsapp'
   | 'youtube'
-  | 'tiktok';
+  | 'tiktok'
+  | 'network'
+  | 'book-open'
+  | 'flask'
+  | 'graduation-cap'
+  | 'briefcase'
+  | 'sun';
 
 export const ICON_PATHS: Record<IconName, string> = {
   'arrow-right':
@@ -55,4 +61,25 @@ export const ICON_PATHS: Record<IconName, string> = {
     'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z',
   tiktok:
     'M16 3h-3v11.5a2.5 2.5 0 1 1-2.5-2.5c.2 0 .3 0 .5.1V9a5.5 5.5 0 1 0 2 4.3V8.2c1 .7 2.2 1.1 3.5 1.2V6.4A3.5 3.5 0 0 1 16 3z',
+  network:
+    'M4 3.5h6v6H4z M14 3.5h6v6h-6z M4 14.5h6v6H4z M14 14.5h6v6h-6z M10 6.5h4 M7 9.5v5 M17 9.5v5 M10 17.5h4',
+  'book-open':
+    'M12 6.5C9.5 4.7 6.5 4 3 4v14c3.5 0 6.5.7 9 2.5m0-14c2.5-1.8 5.5-2.5 9-2.5v14c-3.5 0-6.5.7-9 2.5m0-14v14',
+  flask:
+    'M9 3h6m-5 0v7.5L5.5 19a1.2 1.2 0 0 0 1 1.8h11a1.2 1.2 0 0 0 1-1.8L14 10.5V3m-6 12h8',
+  'graduation-cap':
+    'm2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Zm4 2.2v5.1c3.4 2.8 7.6 2.8 11 0v-5.1M21.5 9v6',
+  briefcase:
+    'M3.5 8h17a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 19.5v-10A1.5 1.5 0 0 1 3.5 8Zm5-4h7A1.5 1.5 0 0 1 17 5.5V8H7V5.5A1.5 1.5 0 0 1 8.5 4ZM2 13h20m-11-1v2h2v-2',
+  sun:
+    'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-6v3m0 14v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12',
 };
+
+export const OUTLINE_ICON_NAMES: ReadonlySet<IconName> = new Set([
+  'network',
+  'book-open',
+  'flask',
+  'graduation-cap',
+  'briefcase',
+  'sun',
+]);

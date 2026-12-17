@@ -10,11 +10,12 @@ import { Agenda } from './sections/agenda/agenda';
 import { VideoSection } from './sections/video/video';
 import { StatsSection } from './sections/stats/stats';
 import { SectionDots, SeccaoDot } from '../../shared/ui/section-dots/section-dots';
+import { CyclesSection } from './sections/cycles/cycles-section';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [PageHero, Agenda, VideoSection, StatsSection, SectionDots],
+  imports: [PageHero, CyclesSection, Agenda, VideoSection, StatsSection, SectionDots],
   templateUrl: './home.page.html',
 })
 export class Home {
@@ -24,6 +25,11 @@ export class Home {
 
   protected readonly seccoes: readonly SeccaoDot[] = [
     { id: 'inicio', label: 'Início', icon: '/assets/brand/home-angle-svgrepo-com.svg' },
+    {
+      id: 'ciclos',
+      label: 'Ciclos de ensino',
+      icon: '/assets/brand/laptop-minimalistic-svgrepo-com.svg',
+    },
     { id: 'agenda', label: 'Agenda', icon: '/assets/brand/schedule-svgrepo-com.svg' },
     { id: 'video', label: 'Vídeo', icon: '/assets/brand/video-library-svgrepo-com.svg' },
     { id: 'numeros', label: 'Números', icon: '/assets/brand/laptop-minimalistic-svgrepo-com.svg' },

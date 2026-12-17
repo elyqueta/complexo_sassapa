@@ -1,7 +1,11 @@
 <svg
   aria-hidden="true"
   viewBox="0 0 24 24"
-  fill="currentColor"
+  [attr.fill]="outlineIcons.has(name()) ? 'none' : 'currentColor'"
+  [attr.stroke]="outlineIcons.has(name()) ? 'currentColor' : null"
+  [attr.stroke-width]="outlineIcons.has(name()) ? 1.6 : null"
+  stroke-linecap="round"
+  stroke-linejoin="round"
   focusable="false"
   class="block h-[1.25em] w-[1.25em] shrink-0"
 >
